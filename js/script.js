@@ -8,6 +8,10 @@ var intervalIDs = []
 var timeouts = []
 var levelUp = []
 
+var hits = 0;
+var misses = 0;
+var highScore = localStorage.getItem('highScore') || 0;
+
 document.getElementById('play').style = `background-image: url("./assets/imgs/rgb${Math.floor(Math.random() * 16)}.gif"); `
 
 window.addEventListener('mousedown', () => {
@@ -42,6 +46,10 @@ function play() {
     document.getElementById('bg-music').play()
     document.getElementById("game").style = "display: block"
     document.getElementById("gun").style = "display: inline"
+    
+    hits = 0;
+    misses = 0;
+    updateScore();
 
     // CHANGING GUNS
     timeouts.push(setTimeout(() => {
@@ -176,13 +184,18 @@ function showTargets(id, r, t) {
         w += 0.1;
 
         if (h > 100) {
-            // const element = document.getElementById(`${id}`)
-            // document.getElementById('game').removeChild(element)
+            misses++;
+            updateScore();
             killed = true;
 
             const blood = document.getElementById('blood')
             blood.style = 'display: block'
-            // document.getElementById('score').style = 'display: none;'
+
+            if (hits > highScore) {
+                highScore = hits;
+                localStorage.setItem('highScore', highScore);
+            }
+            updateGameOverScore();
 
             document.getElementById('game-over').style = 'display: block'
             document.body.style = 'cursor: pointer'
@@ -190,8 +203,6 @@ function showTargets(id, r, t) {
             clearCanvas();
             document.getElementById('bg-music').pause()
             document.getElementById('bg-music').currentTime = 0;
-
-            // play random death sfx
 
             return
         };
@@ -201,6 +212,8 @@ function showTargets(id, r, t) {
     intervalIDs.push(targetShowerId)
 
     targetElement.addEventListener('mousedown', () => {
+        hits++;
+        updateScore();
         kill(targetElement, targetShowerId);
     });
 }
@@ -208,6 +221,22 @@ function showTargets(id, r, t) {
 function kill(id, intervalID) {
     document.getElementById('targets').removeChild(id)
     clearInterval(intervalID)
+}
+
+function updateScore() {
+    var gameScore = document.querySelector('#game > #score');
+    var scoreElements = gameScore.querySelectorAll('p');
+    scoreElements[0].textContent = `HITS: ${hits}`;
+    scoreElements[1].textContent = `MISS: ${misses}`;
+    scoreElements[2].textContent = `HIGH SCORE: ${highScore}`;
+}
+
+function updateGameOverScore() {
+    var gameOverScore = document.querySelector('#game-over #score');
+    var scoreElements = gameOverScore.querySelectorAll('p');
+    scoreElements[0].textContent = `HITS: ${hits}`;
+    scoreElements[1].textContent = `MISS: ${misses}`;
+    scoreElements[2].textContent = `HIGH SCORE: ${highScore}`;
 }
 
 // document.getElementById('bg-music').duration

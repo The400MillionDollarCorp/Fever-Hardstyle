@@ -1,6 +1,7 @@
 <html>
 <head>
     <title>FEVER HARDSTYLE</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 
     <meta property="og:title" content="FEVER HARDSTYLE" />
     <meta property="og:description" content="Play if u like chaos" />
@@ -14,10 +15,27 @@
 </head>
 <script>
     function gunPosition(e) {
-    var gun = document.getElementById("gun");
-    gun.style.left = e.pageX + 'px';
-    gun.style.top = e.pageY + 'px';
-}
+        var gun = document.getElementById("gun");
+        var x, y;
+        
+        // Handle both mouse and touch events
+        if (e.touches && e.touches.length > 0) {
+            x = e.touches[0].pageX;
+            y = e.touches[0].pageY;
+        } else {
+            x = e.pageX;
+            y = e.pageY;
+        }
+        
+        gun.style.left = x + 'px';
+        gun.style.top = y + 'px';
+    }
+    
+    // Add touch event listeners when page loads
+    window.addEventListener('load', function() {
+        document.body.addEventListener('touchmove', gunPosition);
+        document.body.addEventListener('touchstart', gunPosition);
+    });
 </script>
 <body onmousemove="gunPosition(event)">
     <!-- running dark path walking fast bg -->

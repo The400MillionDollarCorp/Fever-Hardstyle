@@ -10,6 +10,13 @@ body {
     overflow: hidden;
     background-color: black;
     color: white;
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
 }
 
 #game {
@@ -54,6 +61,7 @@ body {
     font-size: 2.4vh;
     display: flex;
     gap: 1%;
+    flex-wrap: wrap;
     /* position: absolute; */
 }
 
@@ -94,7 +102,8 @@ img {
     top: 20%;
     z-index: 100;
     background-color: red;
-
+    padding: 20px;
+    text-align: center;
     display: none;
 }
 
@@ -106,6 +115,113 @@ img {
     top: 20%;
     z-index: 100;
     background-color: red;
-
+    padding: 20px;
+    text-align: center;
     display: none;
+}
+
+/* Mobile Responsive Styles */
+@media screen and (max-width: 768px) {
+    #gun {
+        width: 60% !important;
+        height: 70% !important;
+        right: -5px;
+        bottom: -5px;
+    }
+    
+    #score {
+        font-size: 3vh;
+        margin: 1%;
+        gap: 2%;
+    }
+    
+    #menu, #game-over {
+        width: 90%;
+        height: 60%;
+        right: 5%;
+        top: 15%;
+        padding: 15px;
+    }
+    
+    #menu h2, #game-over h2 {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+    
+    #menu p, #game-over p {
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+    }
+    
+    #menu button, #game-over button {
+        padding: 12px 24px;
+        font-size: 1rem;
+        margin: 10px 5px;
+        border: none;
+        background-color: #333;
+        color: white;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+    
+    #game-over a {
+        display: inline-block;
+        padding: 10px 20px;
+        margin: 5px;
+        background-color: #555;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 0.9rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #gun {
+        width: 70% !important;
+        height: 80% !important;
+    }
+    
+    #score {
+        font-size: 2.5vh;
+        flex-direction: column;
+        gap: 0.5%;
+    }
+    
+    #menu, #game-over {
+        width: 95%;
+        height: 70%;
+        right: 2.5%;
+        top: 10%;
+        padding: 10px;
+    }
+    
+    #menu h2, #game-over h2 {
+        font-size: 1.5rem;
+    }
+    
+    #menu p, #game-over p {
+        font-size: 0.8rem;
+    }
+    
+    #play img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* Touch-friendly buttons */
+@media (hover: none) and (pointer: coarse) {
+    #menu button, #game-over button {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    #game-over a {
+        min-height: 44px;
+        min-width: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
 }

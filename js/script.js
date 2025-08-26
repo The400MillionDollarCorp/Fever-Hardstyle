@@ -14,7 +14,8 @@ var highScore = localStorage.getItem('highScore') || 0;
 
 document.getElementById('play').style = `background-image: url("./assets/imgs/rgb${Math.floor(Math.random() * 16)}.gif"); `
 
-window.addEventListener('mousedown', () => {
+// Handle both mouse and touch events for shooting
+function handleShoot() {
     gunshot.currentTime = 0;
     gunshot.play()
 
@@ -25,10 +26,16 @@ window.addEventListener('mousedown', () => {
     setTimeout(() => {
         gun.setAttribute("src", `assets/imgs/${gunImg}.png`);
     }, 100);
-})
+}
+
+window.addEventListener('mousedown', handleShoot);
+window.addEventListener('touchstart', handleShoot);
 
 function clearCanvas() {
-    document.getElementById('game').removeChild(document.getElementById('targets'))
+    var targetsElement = document.getElementById('targets');
+    if (targetsElement) {
+        document.getElementById('game').removeChild(targetsElement);
+    }
 
     intervalIDs.forEach(e => clearInterval(e))
     intervalIDs = []
@@ -38,6 +45,13 @@ function clearCanvas() {
 
     timeouts.forEach(e => clearTimeout(e))
     timeouts = []
+    
+    // Recreate the targets container
+    var newTargets = document.createElement('div');
+    newTargets.id = 'targets';
+    newTargets.style.width = '100%';
+    newTargets.style.height = '100%';
+    document.getElementById('game').appendChild(newTargets);
 }
 
 // PLAY FUNCTION:
@@ -47,8 +61,11 @@ function play() {
     document.getElementById("game").style = "display: block"
     document.getElementById("gun").style = "display: inline"
     
+    // Reset game state
+    killed = false;
     hits = 0;
     misses = 0;
+    count = 1;
     updateScore();
 
     // CHANGING GUNS
@@ -147,6 +164,17 @@ document.addEventListener('contextmenu', event => event.preventDefault()); // di
 var count = 1;
 function addTargets() {
     var targets = document.getElementById('targets');
+    
+    // Ensure targets container exists
+    if (!targets) {
+        var newTargets = document.createElement('div');
+        newTargets.id = 'targets';
+        newTargets.style.width = '100%';
+        newTargets.style.height = '100%';
+        document.getElementById('game').appendChild(newTargets);
+        targets = newTargets;
+    }
+    
     var img = document.createElement('img');
     img.src = 'assets/targets/zombie1.gif';
 
@@ -180,8 +208,8 @@ function showTargets(id, r, t) {
         width: ${w}%;
         z-index: 10;`
 
-        h += 0.2;
-        w += 0.1;
+        h += 0.05;
+        w += 0.025;
 
         if (h > 100) {
             misses++;
@@ -211,11 +239,15 @@ function showTargets(id, r, t) {
     var targetShowerId = setInterval(increaseSize, 10)
     intervalIDs.push(targetShowerId)
 
-    targetElement.addEventListener('mousedown', () => {
+    // Handle both mouse and touch events for target hits
+    function handleTargetHit() {
         hits++;
         updateScore();
         kill(targetElement, targetShowerId);
-    });
+    }
+    
+    targetElement.addEventListener('mousedown', handleTargetHit);
+    targetElement.addEventListener('touchstart', handleTargetHit);
 }
 
 function kill(id, intervalID) {
